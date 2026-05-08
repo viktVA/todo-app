@@ -1,0 +1,29 @@
+
+.content {
+    background-color: var(--color-background-bottom);
+}
+
+
+.tasks__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(200px, 1fr));
+    gap: 30px;
+    color: var(--task-primary-text);
+}
+@media (max-width: 1024px) {
+    .tasks__list {
+        grid-template-columns: repeat(2, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 430px) {
+    .tasks__list {
+        grid-template-columns: repeat(1, minmax(150px, 1fr));
+    }
+}
+
+@media (max-width: 740px) {
+    .tasks__list {
+        grid-template-columns: repeat(1, minmax(300px, 1fr));
+    }
+}
