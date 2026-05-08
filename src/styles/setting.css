@@ -1,167 +1,160 @@
-
 .setting {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    padding-block: 24px;
-    border-top: var(--setting-border);
-    border-bottom: var(--setting-border);
-    color: var(--color-primary-text);
-    margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-block: 24px;
+  border-top: var(--setting-border);
+  border-bottom: var(--setting-border);
+  color: var(--color-primary-text);
+  margin-bottom: 30px;
 
+  input {
+    --border: none;
+    --input-boxshadow: var(--input-box-shadow);
 
-    input{
-        --border: none;
-        --input-boxshadow: var(--input-box-shadow);
-
-        background-color: var(--input-background-color);
-        color: var(--input-text-color);
-        box-shadow: var(--input-boxshadow);
-        border: var(--border);
-        font-size: 20px;
-        border-radius: 999px;
-        padding: 15px;
-        font-weight: 600;
-    }
-    input::placeholder{
-        color: var(--input-placeholder-color);
-    }
-
-    input:focus {
-        --input-boxshadow:var(--input-box-shadow-focus);
-        --border: 1px solid var(--input-border-color-focus);
-
-        box-shadow: var(--input-boxshadow);
-        border: var(--border);
-    }
-}
-
-.add-task {
-   .add-task__title {
-       font-size: 19px;
-       color: var(--color-dark);
-       text-transform: uppercase;
-       letter-spacing: 0.5px;
-       font-weight: 700;
-       margin-bottom: 30px;
-       text-align: center;
-   }
-    .add-task__form {
-        display: flex;
-        gap: 12px;
-
-    }
-
-}
-
-
-.filter{
-    .filter__title {
-        font-size: 19px;
-        color: var(--color-dark);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        font-weight: 700;
-        margin-bottom: 30px;
-        text-align: center;
-    }
-    .filter__form {
-        display: flex;
-        gap: 12px;
-
-        label {
-            display: none;
-        }
-
-        input {
-            width: 100px;
-            text-align: center;
-        }
-
-    }
-}
-
-
-.filter__date-button {
-    --bg-button: var(--button-background-color);
-    --button-boxshadow: var(--button-box-shadow);
-    --button-border: none;
-
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    background-color: var(--bg-button);
-    color: var(--button-text-color);
-    border: var(--button-border);
-    box-shadow: var(--button-boxshadow);
-
-    font-size: 20px;
-    border-radius: 999px;
-    padding: 15px 24px;
-    font-weight: 600;
-    cursor: pointer;
-
-    p {
-        margin: 0;
-    }
-
-    .filter__sort-arrow {
-        transition: transform 0.3s;
-        transform: rotate(0deg);
-    }
-}
-
-.filter__date-button:hover {
-    --button-boxshadow: var(--button-box-shadow-hover);
-    --bg-button: var(--button-background-hover);
-
-    box-shadow: var(--button-boxshadow);
-    background-color: var(--bg-button);
-
-    transform: translateY(-2px);
-}
-
-.filter__date-button:active {
-    --button-boxshadow: var(--input-box-shadow-focus);
-    --button-border: 1px solid var(--input-border-color-focus);
-
-    box-shadow: var(--button-boxshadow);
-    border: var(--button-border);
-}
-
-.add-task__button {
-    --bg-button: var(--button-background-color);
-    --button-boxshadow: var(--button-box-shadow);
-    --button-border: none;
-
-    background-color: var(--bg-button);
-    color: var(--button-text-color);
-    border: var(--button-border);
-    box-shadow: var(--button-boxshadow);
-
-    margin-bottom: 0;
-    width: 240px;
+    background-color: var(--input-background-color);
+    color: var(--input-text-color);
+    box-shadow: var(--input-boxshadow);
+    border: var(--border);
     font-size: 20px;
     border-radius: 999px;
     padding: 15px;
     font-weight: 600;
+  }
+  input::placeholder {
+    color: var(--input-placeholder-color);
+  }
+
+  input:focus {
+    --input-boxshadow: var(--input-box-shadow-focus);
+    --border: 1px solid var(--input-border-color-focus);
+
+    box-shadow: var(--input-boxshadow);
+    border: var(--border);
+  }
+}
+
+.add-task {
+  .add-task__title {
+    font-size: 19px;
+    color: var(--color-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .add-task__form {
+    display: flex;
+    gap: 12px;
+  }
+}
+
+.filter {
+  .filter__title {
+    font-size: 19px;
+    color: var(--color-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .filter__form {
+    display: flex;
+    gap: 12px;
+
+    label {
+      display: none;
+    }
+
+    input {
+      width: 100px;
+      text-align: center;
+    }
+  }
+}
+
+.filter__date-button {
+  --bg-button: var(--button-background-color);
+  --button-boxshadow: var(--button-box-shadow);
+  --button-border: none;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background-color: var(--bg-button);
+  color: var(--button-text-color);
+  border: var(--button-border);
+  box-shadow: var(--button-boxshadow);
+
+  font-size: 20px;
+  border-radius: 999px;
+  padding: 15px 24px;
+  font-weight: 600;
+  cursor: pointer;
+
+  p {
+    margin: 0;
+  }
+
+  .filter__sort-arrow {
+    transition: transform 0.3s;
+    transform: rotate(0deg);
+  }
+}
+
+.filter__date-button:hover {
+  --button-boxshadow: var(--button-box-shadow-hover);
+  --bg-button: var(--button-background-hover);
+
+  box-shadow: var(--button-boxshadow);
+  background-color: var(--bg-button);
+
+  transform: translateY(-2px);
+}
+
+.filter__date-button:active {
+  --button-boxshadow: var(--input-box-shadow-focus);
+  --button-border: 1px solid var(--input-border-color-focus);
+
+  box-shadow: var(--button-boxshadow);
+  border: var(--button-border);
+}
+
+.add-task__button {
+  --bg-button: var(--button-background-color);
+  --button-boxshadow: var(--button-box-shadow);
+  --button-border: none;
+
+  background-color: var(--bg-button);
+  color: var(--button-text-color);
+  border: var(--button-border);
+  box-shadow: var(--button-boxshadow);
+
+  margin-bottom: 0;
+  width: 240px;
+  font-size: 20px;
+  border-radius: 999px;
+  padding: 15px;
+  font-weight: 600;
 }
 .add-task__button:hover {
-    --button-boxshadow:var(--button-box-shadow-hover);
-    --bg-button: var(--button-background-hover);
+  --button-boxshadow: var(--button-box-shadow-hover);
+  --bg-button: var(--button-background-hover);
 
-    box-shadow: var(--button-boxshadow);
-    background-color: var(--bg-button);
+  box-shadow: var(--button-boxshadow);
+  background-color: var(--bg-button);
 
-    transform: translateY(-2px);
+  transform: translateY(-2px);
 }
 
 .add-task__button:active {
-    --button-boxshadow:var(--input-box-shadow-focus);
-    --button-border: 1px solid var(--input-border-color-focus);
+  --button-boxshadow: var(--input-box-shadow-focus);
+  --button-border: 1px solid var(--input-border-color-focus);
 
-    box-shadow: var(--button-boxshadow);
-    border: var(--button-border);
+  box-shadow: var(--button-boxshadow);
+  border: var(--button-border);
 }

@@ -1,219 +1,275 @@
+export class EventsSetting {
+  // Все события связанные с блоком Настройка (блок фильтрации + блок добавления задачи)
 
-export class EventsSetting{
-    #bd;
-    #tasks;
-    #render;
-    #eventListTask;
-    constructor(bd,tasks,render,eventListTask) {
-        this.addForm = document.querySelector('.add-task__form');
-        this.filterForm = document.querySelector('.filter__form');
+  #bd;
+  #tasks;
+  #render;
 
-        this.#bd = bd;
-        this.#eventListTask = eventListTask;
-        this.#tasks = tasks;
-        this.#render = render;
-        this.#initDropdown(document.querySelector('.add-task__dropdown'));
-        this.#initDropdown(document.querySelector('.filter__dropdown'));
+  constructor({ bd, tasks, render }) {
+    //Инициализация всех приватных полей
+    this.#bd = bd;
+    this.#tasks = tasks;
+    this.#render = render;
 
-        this.params = {
-            'status': null ,
-            'id': null,
-            'date': null
+    //Инициализация остальных полей
+    this.addForm = document.querySelector('.add-task__form');
+    this.filterForm = document.querySelector('.filter__form');
+
+    this.params = {
+      status: null,
+      id: null,
+      date: null,
+    };
+  }
+
+  managerEvents() {
+    // Управление всеми событиями
+
+    //Включение событий кастомных дропдаунов
+    const addDropdown = document.querySelector('.add-task__dropdown');
+    const filterDropdown = document.querySelector('.filter__dropdown');
+
+    this.#initEventDropdown(addDropdown);
+    this.#initEventDropdown(filterDropdown);
+
+    //Включение события добавления задачи
+    this.#initEventAddTask();
+
+    //Включение события фильтрации и сортировки
+    this.#initEventFilter();
+  }
+
+  #initEventDropdown(dropdown) {
+    //События дропдауна - add-task и filter
+
+    const button = dropdown.querySelector('.dropdown__button');
+    const list = dropdown.querySelector('.dropdown__list');
+
+    //клик на дропдаун
+    button.addEventListener('click', () => {
+      if (list.style.display === 'inline-block') {
+        list.style.display = 'none';
+      } else {
+        list.style.display = 'inline-block';
+      }
+    });
+
+    //клик на опции дропдауна
+    list.addEventListener('click', (event) => {
+      const item = event.target.dataset.status;
+      button.textContent =
+        item === '0'
+          ? 'Ожидает'
+          : item === '1'
+            ? 'Активен'
+            : item === '-1'
+              ? 'Все статусы'
+              : 'Завершен';
+      list.style.display = 'none';
+    });
+  }
+
+  #initEventAddTask() {
+    //Событие добавления задачи
+
+    this.addForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const input = this.addForm.elements['add-task_input'];
+      const dropdown = this.addForm.elements['add-task_dropdown'];
+      const task = {
+        text: input.value,
+        status: dropdown.textContent === 'Ожидает' ? 0 : dropdown.textContent === 'Активен' ? 1 : 2,
+      };
+
+      this.#handleAddTask(task);
+
+      //Очистка полей
+      input.value = '';
+      dropdown.textContent = 'Выбрать';
+    });
+  }
+
+  #handleAddTask(task) {
+    // Управление рендерингом и логикой добавления задачи
+
+    //Логика
+    this.#tasks.add(task);
+    const id = this.#bd.get('lastId');
+    const lastTask = this.#bd.get(id);
+
+    //Рендер
+    const tasksHTTP = document.querySelector('.tasks__list');
+    this.#render.renderAddTask(tasksHTTP, lastTask);
+    this.#updateScale();
+  }
+
+  #initEventFilter() {
+    //События фильтрации и сортировки
+
+    const dropdown = this.filterForm.elements['filter_dropdown'];
+    const dateButton = this.filterForm.elements['filter_date'];
+    const idInput = this.filterForm.elements['filter_id'];
+
+    this.#handleFilterDropdown(dropdown);
+    this.#handleFilterDate(dateButton);
+    this.#handleFilterId(idInput);
+  }
+
+  #handleFilterDropdown(button) {
+    // Обработчик срабатывает при изменении текста кнопки дропдауна
+
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === 'childList' || mutation.type === 'characterData') {
+          if (button.textContent === 'Все статусы') {
+            this.params.status = null;
+          } else {
+            const status = button.textContent;
+            this.params.status = status === 'Ожидает' ? 0 : status === 'Активен' ? 1 : 2;
+          }
+          this.#handleStartFilter();
         }
-    }
+      });
+    });
+    const config = { childList: true, characterData: true, subtree: true };
+    observer.observe(button, config);
+  }
 
-    initAddButton(){
-        //Логика добавления задачи в map (без рендера)
+  #handleFilterDate(button) {
+    // Обработчик срабатывает при клике на кнопку сортировки по дате
 
-        this.addForm.addEventListener('submit',(event) => {
-            event.preventDefault();
-            const input = this.addForm.elements['add-input'];
-            const dropdown = this.addForm.elements['dropdown-add-button'];
+    button.addEventListener('click', (event) => {
+      const element = event.target.closest('button');
+      const p = element.querySelector('p');
+      const svg = element.querySelector('.filter__sort-arrow');
 
-            const task = {
-                'text': input.value,
-                'status': dropdown.textContent === 'Ожидает' ? 0 : dropdown.textContent === 'Активен' ? 1 : 2
-            }
+      if (p.textContent === 'По дате' || p.textContent === 'Сначала старые') {
+        this.params.date = true;
+        p.textContent = 'Сначала новые';
+        svg.style.transform = 'rotate(0deg)';
+      } else if (p.textContent === 'Сначала новые') {
+        this.params.date = false;
+        p.textContent = 'Сначала старые';
+        svg.style.transform = 'rotate(180deg)';
+      }
+      this.#handleStartFilter();
+    });
+  }
 
-            this.#tasks.add(task);
-            input.value = '';
-            dropdown.textContent = 'Выбрать';
+  #handleFilterId(input) {
+    //Обработчик срабатывает при изменении value в input фильтрации по ID
 
-            const lastTask = this.#bd.get(this.#bd.get('lastId'));
-            this.#render.add(lastTask);
-            this.#eventListTask.updateScale();
+    input.addEventListener('change', (event) => {
+      const element = event.target;
 
-        });
-    }
+      if (element.value === '') {
+        this.params.id = null;
+      } else {
+        this.params.id = Number(element.value);
+      }
+      this.#handleStartFilter();
+    });
+  }
 
-    #initDropdown(dropdown) {
-        //События дропдауна - и add-task и filter
-        const button = dropdown.querySelector('.dropdown__button');
-        const list = dropdown.querySelector('.dropdown__list');
+  #handleStartFilter() {
+    // Управление логикой фильтрации и рендеринга списка задач
 
-        button.addEventListener('click' , (event) => {
-            if (list.style.display === 'inline-block') {
-                list.style.display = 'none'
-            } else {
-                list.style.display = 'inline-block'
-            }
-        });
+    const listArray = this.#conversionToArray();
+    const filterListArray = this.#tasks.filter(listArray, this.params);
+    this.#render.renderFilterArray(filterListArray);
+  }
 
-        list.addEventListener('click', (event) => {
-            const item = event.target.dataset.status;
-            button.textContent = item === '0' ? 'Ожидает' : item === '1' ? 'Активен' : item === '-1' ? 'Все статусы' : 'Завершен';
-            list.style.display = 'none'
-        });
+  #conversionToArray() {
+    // Функция для преобразования Map -> Array
 
-    }
+    return Array.from(this.#bd.values()).filter((el) => typeof el === 'object');
+  }
 
-    initFilter() {
-        const dropdown = this.filterForm.elements['dropdown-filter-button'];
-        const dateButton = this.filterForm.elements['date'];
-        const idInput = this.filterForm.elements['id'];
+  #updateScale() {
+    //Управление обновлением шкалы прогресса - логика + рендеринг
 
-        this.#eventFilterDropdown(dropdown);
-        this.#eventFilterDate(dateButton);
-        this.#eventFilterId(idInput);
-
-    }
-
-    #eventFilterDate(button) {
-        button.addEventListener('click',(event) => {
-           const element = event.target.closest('button');
-           console.log(element)
-           const p = element.querySelector('p');
-           console.log(p);
-           const svg = element.querySelector('.filter__sort-arrow');
-
-           if (p.textContent === 'По дате' || p.textContent === 'Сначала старые') {
-               this.params.date = true;
-               p.textContent = 'Сначала новые';
-               svg.style.transform = 'rotate(0deg)';
-           } else if (p.textContent === 'Сначала новые') {
-               this.params.date = false;
-               p.textContent = 'Сначала старые';
-               svg.style.transform = 'rotate(180deg)';
-           }
-           this.#startFilter();
-        });
-    }
-    #eventFilterId(input) {
-        input.addEventListener('change', (event) => {
-            const element = event.target;
-
-            if (element === this.filterForm.elements['id']) {
-                if (element.value === '') {
-                    this.params.id = null;
-                } else {
-                    this.params.id = Number(element.value);
-                }
-            }
-            this.#startFilter();
-        });
-    }
-
-    #eventFilterDropdown(button) {
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.type === 'childList' || mutation.type === 'characterData') {
-                    if (button.textContent === 'Все статусы') {
-                        this.params.status = null;
-                    } else {
-                        const status = button.textContent;
-                        this.params.status = status === 'Ожидает'? 0 : status === 'Активен' ? 1 : 2;
-                    }
-                    this.#startFilter();
-                    this.#eventListTask.updateScale();
-                }
-            });
-        });
-
-        const config = { childList: true, characterData: true, subtree: true };
-        observer.observe(button,config);
-
-
-
-    }
-
-    #startFilter() {
-        const listArray = this.#conversionToArray();
-        const filterListArray = this.#tasks.filter(listArray,this.params);
-        this.#render.renderArray(filterListArray);
-    }
-
-
-    #conversionToArray() {
-        return Array.from(this.#bd.values()).filter(el => typeof el === 'object');
-    }
-
-
+    const precent = +this.#tasks.calculationCompeted().toFixed(0);
+    this.#render.renderScale(precent);
+  }
 }
 
 export class EventListTask {
-    #bd;
-    #tasks;
-    #render;
-    constructor(bd,tasks,render) {
-        this.#bd = bd;
-        this.#tasks = tasks;
-        this.#render = render;
-    }
+  // Все события связанные с задачами
 
-    initStatusButton() {
-        const listHTTP = document.querySelector('.tasks__list');
+  #bd;
+  #tasks;
+  #render;
 
-        listHTTP.addEventListener('click', (event) => {
+  constructor({ bd, tasks, render }) {
+    this.#bd = bd;
+    this.#tasks = tasks;
+    this.#render = render;
+  }
 
-            const element = event.target;
+  managerEvents() {
+    // Управление всеми событиями
 
-            if (element.classList[0] === 'item__button' || element.classList[0] === 'item__trash') {
-                const itemParent = element.closest('.item');
-                const idHTTP = itemParent.querySelector('.item__number');
+    //Включение событий клика на задачу
+    this.#initEventsClick();
+  }
 
-                const id = Number(idHTTP.textContent.slice(1))
+  #initEventsClick() {
+    //События клика на кнопки статуса и удаления задачи
 
-                if (element.classList[0] === 'item__button') {
-                    this.#updateStatusButton(id,itemParent,element);
-                } else {
-                    this.#deleteButton(id,itemParent);
-                }
+    const listHTTP = document.querySelector('.tasks__list');
 
-            }
-        });
+    listHTTP.addEventListener('click', (event) => {
+      const element = event.target;
 
-    }
+      if (element.classList[0] === 'item__button' || element.classList[0] === 'item__trash') {
+        const itemParent = element.closest('.item');
+        const idHTTP = itemParent.querySelector('.item__number');
+        const id = Number(idHTTP.textContent.slice(1));
 
-    #updateStatusButton(id,parent,element) {
-
-        const oldModificParent = parent.classList[1];
-        const oldModificButton = element.classList[1];
-        const flagUpdate = this.#tasks.mark(id);
-
-        if( flagUpdate) {
-            const task = this.#bd.get(id);
-
-            const newModific = task.status === 0 ? 'expect' : task.status === 1 ? 'active' : 'completed';
-            const newModificParent = `tasks__item_status-${newModific}`;
-            const newModificButton = `item__button_status-${newModific}`;
-
-            element.classList.replace(oldModificButton,newModificButton);
-            parent.classList.replace(oldModificParent,newModificParent);
-
-            element.textContent = task.status === 0 ? 'Ожидает': task.status === 1 ? 'Активен' : 'Завершен';
-            this.updateScale();
+        if (element.classList[0] === 'item__button') {
+          this.#handleUpdateStatusButton(id, itemParent, element);
+        } else {
+          this.#handleDeleteButton(id, itemParent);
         }
-    }
+      }
+    });
+  }
 
-    #deleteButton(id,parent) {
-        this.#tasks.remove(id);
-        parent.remove();
-        this.updateScale();
-    }
+  #handleUpdateStatusButton(id, parent, element) {
+    //Обработчик для обновления статуса задачи
 
-    updateScale() {
-        const precent = +this.#tasks.calculationCompeted().toFixed(0);
-        this.#render.renderScale(precent);
-    }
+    //Старый статус
+    const oldModifiedParent = parent.classList[1];
+    const oldModifiedButton = element.classList[1];
 
+    const flagUpdate = this.#tasks.mark(id); //обновление статуса задачи
+
+    if (flagUpdate) {
+      const task = this.#bd.get(id);
+      const newModified = task.status === 0 ? 'expect' : task.status === 1 ? 'active' : 'completed';
+      const newModifiedParent = `tasks__item_status-${newModified}`;
+      const newModifiedButton = `item__button_status-${newModified}`;
+
+      element.classList.replace(oldModifiedButton, newModifiedButton);
+      parent.classList.replace(oldModifiedParent, newModifiedParent);
+
+      element.textContent =
+        task.status === 0 ? 'Ожидает' : task.status === 1 ? 'Активен' : 'Завершен';
+      this.#updateScale();
+    }
+  }
+
+  #handleDeleteButton(id, parent) {
+    //Обработчик для удаления задачи
+
+    this.#tasks.remove(id);
+    parent.remove();
+    this.#updateScale();
+  }
+
+  #updateScale() {
+    const precent = +this.#tasks.calculationCompeted().toFixed(0);
+    this.#render.renderScale(precent);
+  }
 }

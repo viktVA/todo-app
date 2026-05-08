@@ -1,4 +1,4 @@
-
 export function formatDate(date) {
-    return new Date(date).toLocaleDateString(('ru-RU'));
+  //Правильный формат времени
+  return new Date(date).toLocaleDateString('ru-RU');
 }

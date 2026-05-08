@@ -1,157 +1,144 @@
-
 @media (max-width: 1024px) {
-    .item__title {
-        font-size: 20px;
-
-    }
+  .item__title {
+    font-size: 20px;
+  }
 }
 
 @media (max-width: 430px) {
-    .item__title {
-        font-size: 13px;
-
-    }
+  .item__title {
+    font-size: 13px;
+  }
 }
 
 @media (max-width: 740px) {
-    .item__title {
-        font-size: 18px;
-
-    }
+  .item__title {
+    font-size: 18px;
+  }
 }
-
 
 .tasks__item {
-    --task-box-shadow: none;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    justify-content: center;
-    gap: 16px;
-    background-color: var(--task-background-color);
-    border-radius: 24px;
-    padding: 30px;
-    box-shadow: var(--task-box-shadow);
-    overflow: hidden;
+  --task-box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  justify-content: center;
+  gap: 16px;
+  background-color: var(--task-background-color);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: var(--task-box-shadow);
+  overflow: hidden;
 }
 .tasks__item::before {
-    content: "";
-    border-radius:999px 999px 0 0;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 8px;
-
+  content: '';
+  border-radius: 999px 999px 0 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
 }
 .tasks__item_status-expect::before {
-
-    background-color: var(--color-status-expect);
+  background-color: var(--color-status-expect);
 }
 
 .tasks__item_status-active::before {
-
-    background-color: var(--color-status-active);
+  background-color: var(--color-status-active);
 }
 
 .tasks__item_status-completed::before {
-
-    background-color: var(--color-status-completed);
+  background-color: var(--color-status-completed);
 }
 
-.item__header{
-    display: flex;
+.item__header {
+  display: flex;
 
-    justify-content: space-between;
-    align-items: center;
-    color: var(--task-light-text);
-    font-size: 15px;
-    font-weight: 900;
-    padding: 4px 10px;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--task-light-text);
+  font-size: 15px;
+  font-weight: 900;
+  padding: 4px 10px;
 }
 .item__title {
-    font-size: 25px;
-    font-weight: 700;
-    line-height: 1.3;
-    overflow-wrap:break-word;
-    margin-right: 15px;
-    margin-top: 10px;
-
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  margin-right: 15px;
+  margin-top: 10px;
 }
 
 .item__footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
 }
 
 .item__button {
-    --bg-color: var(--task-button-color);
-    --button-box-shadow: none;
+  --bg-color: var(--task-button-color);
+  --button-box-shadow: none;
 
-    background-color: var(--bg-color);
-    box-shadow: var(--button-box-shadow);
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 15px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-
+  background-color: var(--bg-color);
+  box-shadow: var(--button-box-shadow);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
 }
 .item__button:hover {
-    --bg-color: var(--task-button-color-hover);
-    --button-box-shadow: var(--task-button-box-shadow-hover);
+  --bg-color: var(--task-button-color-hover);
+  --button-box-shadow: var(--task-button-box-shadow-hover);
 
-    transform: translateY(-2px);
-    background-color: var(--bg-color);
-    box-shadow: var(--button-box-shadow);
-
+  transform: translateY(-2px);
+  background-color: var(--bg-color);
+  box-shadow: var(--button-box-shadow);
 }
 
 .item__button:active {
-    --bg-color: var(--task-button-color-active);
-    --button-box-shadow: var(--task-button-box-shadow-active);
-    background-color: var(--bg-color);
-    box-shadow: var(--button-box-shadow);
+  --bg-color: var(--task-button-color-active);
+  --button-box-shadow: var(--task-button-box-shadow-active);
+  background-color: var(--bg-color);
+  box-shadow: var(--button-box-shadow);
 }
 
 .item__button_status-expect {
-    color: var(--color-status-expect);
+  color: var(--color-status-expect);
 }
 
 .item__button_status-active {
-    color: var(--color-status-active);
+  color: var(--color-status-active);
 }
 
 .item__button_status-completed {
-    color: var(--color-status-completed);
+  color: var(--color-status-completed);
 }
 
-
 .tasks__item:hover {
-    --task-box-shadow: var(--task-box-shadow-hover);
-    box-shadow: var(--task-box-shadow);
-    transform: translateY(-4px);
+  --task-box-shadow: var(--task-box-shadow-hover);
+  box-shadow: var(--task-box-shadow);
+  transform: translateY(-4px);
 }
 
 .item__trash {
-    --bg-color-trash: var(--task-button-color);
-    background-color: var(--bg-color-trash);
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    cursor: pointer;
+  --bg-color-trash: var(--task-button-color);
+  background-color: var(--bg-color-trash);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
 }
 .item__trash:hover {
-    --bg-color-trash:var(--task-button-trash-bg-hover) ;
-    background-color: var(--bg-color-trash);
+  --bg-color-trash: var(--task-button-trash-bg-hover);
+  background-color: var(--bg-color-trash);
 }
-.item__trash:active{
-    --bg-color-trash:var(--task-button-trash-bg-active) ;
-    background-color: var(--bg-color-trash);
+.item__trash:active {
+  --bg-color-trash: var(--task-button-trash-bg-active);
+  background-color: var(--bg-color-trash);
 }
