@@ -1,3 +1,5 @@
+import { getId } from './utils/getId.js';
+
 export class EventsSetting {
   // Все события связанные с блоком Настройка (блок фильтрации + блок добавления задачи)
 
@@ -212,6 +214,7 @@ export class EventListTask {
 
     //Включение событий клика на задачу
     this.#initEventsClick();
+    this.#initEventEditTitle();
   }
 
   #initEventsClick() {
@@ -224,8 +227,7 @@ export class EventListTask {
 
       if (element.classList[0] === 'item__button' || element.classList[0] === 'item__trash') {
         const itemParent = element.closest('.item');
-        const idHTTP = itemParent.querySelector('.item__number');
-        const id = Number(idHTTP.textContent.slice(1));
+        const id = getId(itemParent);
 
         if (element.classList[0] === 'item__button') {
           this.#handleUpdateStatusButton(id, itemParent, element);
@@ -234,6 +236,45 @@ export class EventListTask {
         }
       }
     });
+  }
+
+  #initEventEditTitle() {
+    // Событие редактирования названия при двойном клике
+
+    const listHTTP = document.querySelector('.tasks__list');
+    listHTTP.addEventListener('dblclick', (event) => {
+      const element = event.target;
+
+      if (element.classList[0] === 'item__title') {
+        element.contentEditable = true;
+        element.focus();
+
+        element.addEventListener('blur', this.#handleBlurTitle.bind(this));
+        element.addEventListener('keydown', this.#handleBlurTitle.bind(this));
+      }
+    });
+  }
+
+  #handleBlurTitle(event) {
+    //Обработчик для редактирования названия задачи - логика снятия прослушивания события на элементе
+
+    if ((event.type === 'keydown' && event.key === 'Enter') || event.type === 'blur') {
+      const elementTarget = event.target;
+      const itemParent = elementTarget.closest('.item');
+      const id = getId(itemParent);
+      const task = this.#bd.get(id);
+
+      if (elementTarget.textContent === '') {
+        elementTarget.textContent = 'Без названия';
+      }
+      task.text = elementTarget.textContent;
+      if (event.type === 'keydown') {
+        elementTarget.blur();
+      }
+
+      elementTarget.removeEventListener('blur', this.#handleBlurTitle);
+      elementTarget.removeEventListener('keydown', this.#handleBlurTitle);
+    }
   }
 
   #handleUpdateStatusButton(id, parent, element) {
