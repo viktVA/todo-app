@@ -68,6 +68,10 @@
   margin-right: 15px;
   margin-top: 10px;
 }
+.item__title:focus {
+  background-color: var(--task-title-background-color-focus);
+  padding: 5px;
+}
 
 .item__footer {
   display: flex;

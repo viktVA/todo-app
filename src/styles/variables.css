@@ -62,4 +62,6 @@
 
   --task-button-trash-bg-hover: rgba(217, 123, 123, 0.49);
   --task-button-trash-bg-active: rgba(217, 123, 123, 0.68);
+
+  --task-title-background-color-focus: rgba(180, 147, 131, 0.24);
 }
